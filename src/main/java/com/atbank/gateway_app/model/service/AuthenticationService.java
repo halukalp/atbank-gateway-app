@@ -9,7 +9,7 @@ import org.springframework.security.core.AuthenticationException;
 
 public class AuthenticationService extends AbstractAuthenticationService
 {
-    // *************3
+    // **************3
     @Override
     public String generateJWT(User user)
     {
