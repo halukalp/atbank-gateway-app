@@ -36,7 +36,7 @@ public class AuthenticationController
     @PostMapping("sign-up")
     public ResponseEntity<User> signUp(@RequestBody User user)
     {
-        if(userService.findByUserName(user.getUsername()).isPresent())
+        if(userService.findByUsername(user.getUsername()).isPresent())
         {
             return new ResponseEntity<>(HttpStatus.CONFLICT);
         }

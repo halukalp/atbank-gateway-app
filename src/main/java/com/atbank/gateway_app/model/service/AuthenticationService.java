@@ -6,14 +6,18 @@ import com.atbank.gateway_app.utility.Util;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.stereotype.Service;
 
+@Service
 public class AuthenticationService extends AbstractAuthenticationService
 {
     // **************3
+    // Buradan -> ProductController tanimina gecildi.
     @Override
     public String generateJWT(User user)
     {
-        try {
+        try
+        {
             UsernamePasswordAuthenticationToken authenticationToken
                     =  new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword());  // *************3.4
 

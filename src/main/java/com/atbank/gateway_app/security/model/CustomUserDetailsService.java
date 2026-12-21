@@ -1,8 +1,8 @@
 package com.atbank.gateway_app.security.model;
 
-import com.atbank.atbank.gateway_app.model.entity.User;
-import com.atbank.atbank.gateway_app.model.service.AbstractUserService;
-import com.atbank.atbank.gateway_app.utility.Util;
+import com.atbank.gateway_app.model.entity.User;
+import com.atbank.gateway_app.model.service.AbstractUserService;
+import com.atbank.gateway_app.utility.Util;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

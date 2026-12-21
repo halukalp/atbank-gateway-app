@@ -13,7 +13,7 @@ public class UserService extends AbstractUserService
 {
 
     @Override
-    public Optional<User> findByUserName(String username)
+    public Optional<User> findByUsername(String username)
     {
         return userRepository.findByUsername(username);
     }
