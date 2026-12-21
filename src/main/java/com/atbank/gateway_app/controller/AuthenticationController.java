@@ -17,6 +17,7 @@ public class AuthenticationController
     @Autowired
     private AbstractUserService userService;
 
+
     @PostMapping("sign-up")
     public ResponseEntity<User> signUp(@RequestBody User user)
     {
@@ -27,4 +28,5 @@ public class AuthenticationController
 
         return new ResponseEntity<>(userService.save(user), HttpStatus.CREATED);
     }
+
 }
