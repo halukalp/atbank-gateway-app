@@ -1,7 +1,7 @@
 package com.atbank.gateway_app.security.jwt;
 
-import com.atbank.atbank.gateway_app.security.jwt.JWTProvidable;
-import com.atbank.atbank.gateway_app.security.model.UserPrincipal;
+import com.atbank.gateway_app.security.jwt.JWTProvidable;
+import com.atbank.gateway_app.security.model.UserPrincipal;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;

@@ -1,7 +1,7 @@
 package com.atbank.gateway_app.security.utility;
 
-import com.migros.gateway_app.security.jwt.JWTAuthenticationFilter;
-import com.migros.gateway_app.utility.Util;
+import com.atbank.gateway_app.security.jwt.JWTAuthenticationFilter;
+import com.atbank.gateway_app.utility.Util;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

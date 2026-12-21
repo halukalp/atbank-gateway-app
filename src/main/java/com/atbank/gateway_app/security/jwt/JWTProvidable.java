@@ -1,6 +1,6 @@
 package com.atbank.gateway_app.security.jwt;
 
-import com.atbank.atbank.gateway_app.security.model.UserPrincipal;
+import com.atbank.gateway_app.security.model.UserPrincipal;
 import org.springframework.security.core.Authentication;
 
 import javax.servlet.http.HttpServletRequest;
