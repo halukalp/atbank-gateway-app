@@ -11,5 +11,4 @@ public class GatewayAppApplication
 	{
 		SpringApplication.run(GatewayAppApplication.class, args);
 	}
-
 }

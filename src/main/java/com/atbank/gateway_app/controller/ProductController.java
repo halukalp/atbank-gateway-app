@@ -10,33 +10,35 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 // **************4
+/*
+    Product uygulamasindan gelen bilgi, burada yani 6070 portu uzerinden gosterilecek.
+    Bu Controller sinifi bunu yapar. Fark: Varlik sinifi yerine JsonElement yazilir.
+    Devaminda -> AbstractProductService tanimlandi.
+ */
 @RequestMapping("gateway/product")
 @RestController
 public class ProductController
 {
-
-    // Buradan -> AbstractProductService tanimlandi.
     @Autowired
     private AbstractProductService productService;
 
     @GetMapping
-    public ResponseEntity<List<JsonElement>> getAll()
+    public ResponseEntity<Object> getAll()
     {
+        List<JsonElement> productList = productService.getAll();
 
-        return ResponseEntity.ok(productService.getAll());
-    }
-
-    @DeleteMapping("{id}")
-    public ResponseEntity deleteById(@PathVariable(name="id") Integer productId)
-    {
-        productService.deleteByID(productId);
-
-        return new ResponseEntity("Product ID " + productId + " has been deleted.", HttpStatus.OK);
+        return !productList.isEmpty()
+                ? ResponseEntity.ok(productList)
+                : new ResponseEntity<>("Product list is empty", HttpStatus.NOT_FOUND);
     }
 
     @PostMapping
-    public ResponseEntity save(JsonElement product)
+    public ResponseEntity<Object> save(@RequestBody JsonElement product)
     {
-        return ResponseEntity.ok(productService.save(product));
+        JsonElement savedProduct = productService.insert(product);
+
+        return savedProduct != null
+                ? new ResponseEntity<>(savedProduct, HttpStatus.OK)
+                : new ResponseEntity<>("Product is null", HttpStatus.OK);
     }
 }

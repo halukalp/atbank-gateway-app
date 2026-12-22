@@ -41,7 +41,7 @@ public class AuthenticationController
             return new ResponseEntity<>(HttpStatus.CONFLICT);
         }
 
-        return new ResponseEntity<>(userService.save(user), HttpStatus.CREATED);
+        return new ResponseEntity<>(userService.insert(user), HttpStatus.CREATED);
     }
 
 }

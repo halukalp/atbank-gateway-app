@@ -25,7 +25,7 @@ public class UserService extends AbstractUserService
     }
 
     @Override
-    public User save(User user)
+    public User insert(User user)
     {
         try
         {
@@ -39,16 +39,4 @@ public class UserService extends AbstractUserService
         }
     }
 
-    @Override
-    public void deleteByID(Integer id)
-    {
-        try
-        {
-            userRepository.deleteById(id);
-        }
-        catch (IllegalArgumentException e)
-        {
-            Util.showGeneralExceptionInfo(e);
-        }
-    }
 }

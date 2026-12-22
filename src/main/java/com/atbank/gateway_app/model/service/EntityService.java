@@ -6,8 +6,6 @@ public interface EntityService<E, I>
 {
     List<E> getAll();
 
-    E save(E entity);
-
-    void deleteByID(I id);
+    E insert(E entity);
 }
 
