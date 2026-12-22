@@ -1,6 +1,7 @@
 package com.atbank.gateway_app.channel.utility;
 
 import com.atbank.gateway_app.channel.model.ProductCallable;
+import com.atbank.gateway_app.channel.model.TransactionCallable;
 import com.google.gson.Gson;
 import okhttp3.Credentials;
 import okhttp3.OkHttpClient;
@@ -36,12 +37,12 @@ public class RetrofitConfiguration
     private Long TIMEOUT_IN_SECS;
 
 
-//    @Bean
-//    public TransactionCallable createTransactionCallable(Retrofit.Builder secureKeyBuilder,
-//                                                 @Value("${transaction.service.url}") String transactionUrl)
-//    {
-//        return secureKeyBuilder.baseUrl(transactionUrl).build().create(TransactionCallable.class);
-//    }
+    @Bean
+    public TransactionCallable createTransactionCallable(Retrofit.Builder secureKeyBuilder,
+                                                         @Value("${transaction.service.url}") String baseUrl)
+    {
+        return secureKeyBuilder.baseUrl(baseUrl).build().create(TransactionCallable.class);
+    }
 
     @Bean
     public ProductCallable createProductCallable(Retrofit.Builder secureKeyBuilder,
