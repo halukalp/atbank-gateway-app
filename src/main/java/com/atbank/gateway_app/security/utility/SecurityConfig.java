@@ -22,10 +22,10 @@ import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /*
-    web tabanlı güvenlik sağlamak için
-    @EnableWebSecurity "annotation"ı
-    ve WebSecurityConfigurerAdapter sınıfı
-    kullanıldı.
+    web tabanli guvenlik saglamak icin
+    @EnableWebSecurity "annotation"i
+    ve WebSecurityConfigurerAdapter sinifi
+    kullanildi.
  */
 @Configuration
 @EnableWebSecurity
@@ -42,7 +42,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
 
 
     /*
-        kaynaklar arası paylaşım için:
+        kaynaklar arasi paylasim icin:
         CORS (cross origin resource sharing) politikasi
 
         CORS konfigurasyonu ile
@@ -87,7 +87,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
 
     // ör: https://www.baeldung.com/security-none-filters-none-access-permitAll
     // ör: https://stackoverflow.com/questions/30819337/multiple-antmatchers-in-spring-security
-    // Session kullanılmayacak. JSON Web Token kullanılacak.
+    // Session kullanilmayacak. JSON Web Token kullanilacak.
     @Override
     protected void configure(HttpSecurity httpSecurity)
     {
@@ -97,21 +97,21 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
             httpSecurity.csrf().disable();
 
         /*
-            SessionCreationPolicy.ALWAYS -> Framework, session yoksa mutlaka oluşturur.
+            SessionCreationPolicy.ALWAYS -> Framework, session yoksa mutlaka olusturur.
 
-            SessionCreationPolicy.NEVER -> Framework, yeni bir session hiçbir zaman oluşturmaz.
-            Ne var ki, eğer halihazırda bir session varsa, onu kullanır.
+            SessionCreationPolicy.NEVER -> Framework, yeni bir session hicbir zaman olusturmaz.
+            Ne var ki, eger halihazirda bir session varsa, onu kullanir.
 
-            SessionCreationPolicy.IFREQUIRED -> Framework, gerekliyse session oluşturur. (varsayılan hâl)
+            SessionCreationPolicy.IFREQUIRED -> Framework, gerekliyse session olusturur. (varsayilan hal)
 
-            SessionCreationPolicy.STATELESS -> Framework, yeni bir session hiçbir zaman oluşturmaz ve kullanmaz.
+            SessionCreationPolicy.STATELESS -> Framework, yeni bir session hicbir zaman olusturmaz ve kullanmaz.
          */
             httpSecurity.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
 
         /*
-            İstemciler (clients), web sunucusu tarafından desteklenen istekleri
-            öğrenmek için OPTIONS isteği (HttpMethod.OPTIONS) yollar.
-            Burada, web sunucusu tarafından desteklenen isteklere izin verildi.
+            Istemciler (clients), web sunucusu tarafindan desteklenen istekleri
+            ogrenmek icin OPTIONS istegi (HttpMethod.OPTIONS) yollar.
+            Burada, web sunucusu tarafindan desteklenen isteklere izin verildi.
          */
             httpSecurity.authorizeRequests()
                     .antMatchers(HttpMethod.OPTIONS).permitAll()
@@ -119,7 +119,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
                     .anyRequest().authenticated();
 
             /*
-                Güvenlik filtre zincirinde, UsernamePasswordAuthenticationFilter'ın öncesine
+                Gvenlik filtre zincirinde, UsernamePasswordAuthenticationFilter'in oncesine
                 JWTAuthenticationFilter eklendi.
              */
             httpSecurity.addFilterBefore(createJWTAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class);
