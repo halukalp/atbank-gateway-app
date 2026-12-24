@@ -1,6 +1,5 @@
 package com.atbank.gateway_app.security.jwt;
 
-import com.atbank.gateway_app.security.jwt.JWTProvidable;
 import com.atbank.gateway_app.security.model.UserPrincipal;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -27,11 +26,12 @@ import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/* BURADA,
-    generateToken() metodu ile kimliği doğrulanmış kullanıcı için (UserPrinciple tipinde)
-    JSON Web Token (JWT) oluşturulur.
+/*
+	BURADA,
+    generateToken() metodu ile, kimligi dogrulanmis kullanici icin (UserPrinciple tipinde)
+    JSON Web Token (JWT) olusturulur.
 */
-// *****7 Devamindaki islem -> AuthenticationService'teki generateJWT() metodu tamamlanır.
+// *****7 Devamindaki islem -> AuthenticationService'teki generateJWT() metodu tamamlanir.
 @Component
 public class JWTProvider implements JWTProvidable
 {
