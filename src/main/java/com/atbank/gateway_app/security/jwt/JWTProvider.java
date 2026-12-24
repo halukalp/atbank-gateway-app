@@ -38,6 +38,7 @@ public class JWTProvider implements JWTProvidable
 
     @Value("${authentication.jwt.expiration-in-ms}")
     private Long JWT_EXPIRATION_MS ;
+
     private final PrivateKey privateKey;
     private final PublicKey publicKey;
 
